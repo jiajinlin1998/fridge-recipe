@@ -1,0 +1,252 @@
+/* profile.wxss - 我的页面样式 */
+
+.container {
+  min-height: 100vh;
+  background: #f8f8f8;
+}
+
+/* 顶部渐变区域 */
+.header {
+  background: linear-gradient(180deg, #FF6B35 0%, #FF8E53 100%);
+  padding: 20px 16px;
+  color: #fff;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-name {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.user-desc {
+  display: block;
+  font-size: 13px;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+/* 主内容区域 */
+.content {
+  background: #fff;
+  border-radius: 24px 24px 0 0;
+  min-height: calc(100vh - 120px);
+  padding: 20px 16px;
+}
+
+/* 菜单列表 */
+.menu-list {
+  background: #f8f8f8;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+  gap: 12px;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  width: 36px;
+  height: 36px;
+  background: #FFF5F0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 15px;
+  color: #333;
+}
+
+.menu-badge {
+  padding: 2px 8px;
+  background: #FF6B35;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+.menu-arrow {
+  color: #ccc;
+  font-size: 14px;
+}
+
+/* 清空区域 */
+.clear-section {
+  padding: 20px 0;
+}
+
+.clear-btn {
+  text-align: center;
+  padding: 14px;
+  color: #999;
+  font-size: 14px;
+}
+
+/* 弹窗样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: flex-end;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  width: 100%;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.modal-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.modal-close {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 20px;
+}
+
+.modal-body {
+  padding: 16px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* 收藏列表 */
+.favorite-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.favorite-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f8f8f8;
+  border-radius: 12px;
+}
+
+.favorite-emoji {
+  font-size: 32px;
+}
+
+.favorite-info {
+  flex: 1;
+}
+
+.favorite-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.favorite-meta {
+  display: block;
+  font-size: 12px;
+  color: #999;
+}
+
+/* 待购清单 */
+.shopping-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shopping-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background: #f8f8f8;
+  border-radius: 8px;
+}
+
+.shopping-name {
+  font-size: 14px;
+  color: #333;
+}
+
+.shopping-remove {
+  width: 20px;
+  height: 20px;
+  background: #f5f5f5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 14px;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.empty-text {
+  font-size: 14px;
+  color: #999;
+}

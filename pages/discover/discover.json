@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "发现美味",
+  "navigationBarBackgroundColor": "#FF6B35",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "usingComponents": {}
+}

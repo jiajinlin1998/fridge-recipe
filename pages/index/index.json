@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "冰箱菜谱",
+  "navigationBarBackgroundColor": "#FF6B35",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": false,
+  "usingComponents": {}
+}

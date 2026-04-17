@@ -1,0 +1,330 @@
+<!--index.wxml - 首页：冰箱食材管理-->
+<view class="container">
+  <!-- 顶部渐变区域 -->
+  <view class="header">
+    <view class="header-content">
+      <text class="title">我的冰箱</text>
+      <text class="subtitle">添加食材，看看能做什么菜</text>
+    </view>
+  </view>
+
+  <!-- 主内容区域 -->
+  <view class="content">
+    <!-- 空状态：只显示一个按钮 -->
+    <view class="simple-empty" wx:if="{{fridge.length === 0}}">
+      <view class="add-btn-large" bindtap="showIngredientModal">+ 添加食材</view>
+    </view>
+
+    <!-- 已添加食材后显示内容 -->
+    <block wx:else>
+      <!-- 匹配结果卡片 -->
+      <view class="match-card" wx:if="{{matchStats.fullCount > 0 || matchStats.partialCount > 0}}">
+        <view class="match-count">{{matchStats.fullCount}}</view>
+        <view class="match-label">道菜可以用现有食材做</view>
+        <view class="match-tip" wx:if="{{matchStats.partialCount > 0 && matchStats.topMissing.length > 0}}">
+          再加 {{matchStats.topMissing[0].name}} 能做 {{matchStats.fullCount + matchStats.partialCount}} 道
+        </view>
+        <view class="match-tip" wx:if="{{matchStats.partialCount > 0 && matchStats.topMissing.length === 0}}">
+          再加食材能做 {{matchStats.fullCount + matchStats.partialCount}} 道
+        </view>
+      </view>
+
+      <!-- 已添加食材 -->
+      <view class="section">
+        <view class="section-header">
+          <text class="section-title">已添加的食材 ({{fridge.length}})</text>
+          <text class="section-action" bindtap="clearFridge" wx:if="{{fridge.length > 0}}">清空</text>
+        </view>
+        
+        <view class="ingredient-tags" wx:if="{{fridge.length > 0}}">
+          <view class="ingredient-tag" wx:for="{{fridge}}" wx:key="name">
+            <text>{{item.emoji}} {{item.name}}</text>
+            <view class="tag-remove" bindtap="removeIngredient" data-name="{{item.name}}">×</view>
+          </view>
+          <view class="ingredient-tag add" bindtap="showIngredientModal">
+            <text>+ 添加食材</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 推荐菜谱：马上就能做 -->
+    <view class="section" wx:if="{{matchedRecipes.full.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">🍳 马上就能做</text>
+        <text class="section-action" bindtap="goToDiscover">查看全部</text>
+      </view>
+
+      <view class="recipe-list">
+        <view 
+          class="recipe-card" 
+          wx:for="{{matchedRecipes.full}}" 
+          wx:key="id"
+          bindtap="goToDetail"
+          data-id="{{item.id}}"
+        >
+          <view class="recipe-cover">{{item.emoji}}</view>
+          <view class="recipe-info">
+            <view class="recipe-name">{{item.name}}</view>
+            <view class="recipe-meta">
+              <text class="meta-item">⏱ {{item.duration}}分钟</text>
+              <text class="meta-item">🔥 {{item.difficulty === 1 ? '简单' : item.difficulty === 2 ? '中等' : '困难'}}</text>
+            </view>
+            <view class="recipe-ingredients">
+              <text 
+                class="ingredient-badge has" 
+                wx:for="{{item.mainIngredients}}" 
+                wx:for-item="ing"
+                wx:key="name"
+              >✅ {{ing.name}}</text>
+            </view>
+            
+            <!-- 做菜步骤 -->
+            <view class="recipe-steps">
+              <view class="steps-title">📝 做菜步骤</view>
+              <view class="step-item" wx:for="{{item.steps.slice(0, 2)}}" wx:for-item="step" wx:key="no">
+                <view class="step-num">{{step.no}}</view>
+                <view class="step-content">
+                  <view class="step-action">{{step.action}}</view>
+                  <view class="step-detail">{{step.detail}}</view>
+                </view>
+              </view>
+              <view class="step-more" wx:if="{{item.steps.length > 2}}">
+                还有 {{item.steps.length - 2}} 步，点击查看完整菜谱 →
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加1样食材就能做（按食材分组） -->
+    <view class="section" wx:if="{{groupedPartialRecipes.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">🛒 加1样就能做</text>
+      </view>
+
+      <view class="grouped-recipes">
+        <view class="ingredient-group" wx:for="{{groupedPartialRecipes}}" wx:key="ingredient">
+          <view class="group-header">
+            <text class="group-title">围绕 {{item.ingredient}} 推荐</text>
+          </view>
+          <view class="recipe-list">
+            <view 
+              class="recipe-card" 
+              wx:for="{{item.recipes}}" 
+              wx:for-item="recipe"
+              wx:key="id"
+              bindtap="goToDetail"
+              data-id="{{recipe.id}}"
+            >
+              <view class="recipe-cover">{{recipe.emoji}}</view>
+              <view class="recipe-info">
+                <view class="recipe-name">{{recipe.name}}</view>
+                <view class="recipe-meta">
+                  <text class="meta-item">⏱ {{recipe.duration}}分钟</text>
+                  <text class="meta-item">🔥 {{recipe.difficulty === 1 ? '简单' : recipe.difficulty === 2 ? '中等' : '困难'}}</text>
+                </view>
+                <view class="recipe-ingredients">
+                  <text 
+                    class="ingredient-badge has" 
+                    wx:for="{{recipe.matchedIngredients}}" 
+                    wx:for-item="ing"
+                    wx:key="*this"
+                  >✅ {{ing}}</text>
+                  <text class="ingredient-badge missing">❌ {{recipe.missingIngredient}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 智能推荐菜谱 -->
+    <view class="section" wx:if="{{smartRecommendations.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">💡 智能推荐</text>
+        <text class="section-subtitle">基于您的食材推荐</text>
+      </view>
+
+      <view class="recipe-list">
+        <view 
+          class="recipe-card" 
+          wx:for="{{smartRecommendations}}" 
+          wx:key="id"
+          bindtap="goToDetail"
+          data-id="{{item.id}}"
+        >
+          <view class="recipe-cover">{{item.emoji}}</view>
+          <view class="recipe-info">
+            <view class="recommend-badge">🔥 推荐</view>
+            <view class="recipe-name">{{item.name}}</view>
+            <view class="recipe-meta">
+              <text class="meta-item">⏱ {{item.duration}}分钟</text>
+              <text class="meta-item">🔥 {{item.difficulty === 1 ? '简单' : item.difficulty === 2 ? '中等' : '困难'}}</text>
+            </view>
+            <view class="recipe-ingredients">
+              <text 
+                class="ingredient-badge has" 
+                wx:for="{{item.matchedIngredients}}" 
+                wx:for-item="ing"
+                wx:key="*this"
+              >✅ {{ing}}</text>
+              <text 
+                class="ingredient-badge missing" 
+                wx:for="{{item.mainIngredients}}" 
+                wx:for-item="ing"
+                wx:key="name"
+                wx:if="{{!item.matchedIngredients.includes(ing.name)}}"
+              >❌ {{ing.name}}</text>
+            </view>
+            
+            <!-- 做菜步骤 -->
+            <view class="recipe-steps">
+              <view class="steps-title">📝 做菜步骤</view>
+              <view class="step-item" wx:for="{{item.steps.slice(0, 2)}}" wx:for-item="step" wx:key="no">
+                <view class="step-num">{{step.no}}</view>
+                <view class="step-content">
+                  <view class="step-action">{{step.action}}</view>
+                  <view class="step-detail">{{step.detail}}</view>
+                </view>
+              </view>
+              <view class="step-more" wx:if="{{item.steps.length > 2}}">
+                还有 {{item.steps.length - 2}} 步，点击查看完整菜谱 →
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加食材弹窗 -->
+  <view class="modal-overlay" wx:if="{{showModal}}" bindtap="hideIngredientModal">
+    <view class="modal-content" catchtap="preventClose">
+      <!-- 弹窗头部 -->
+      <view class="modal-header">
+        <text class="modal-title">添加食材</text>
+        <view class="modal-close" bindtap="hideIngredientModal">×</view>
+      </view>
+
+      <!-- 搜索框 -->
+      <view class="modal-body">
+        <input 
+          class="search-input" 
+          placeholder="搜索已添加的食材..." 
+          value="{{searchKeyword}}"
+          bindinput="onSearchInput"
+        />
+
+        <!-- 分类标签 -->
+        <scroll-view class="category-scroll" scroll-x>
+          <view class="category-list">
+            <view 
+              class="category-btn {{currentCategory === item.key ? 'active' : ''}}"
+              wx:for="{{categories}}"
+              wx:key="key"
+              bindtap="switchCategory"
+              data-category="{{item.key}}"
+            >{{item.emoji}} {{item.name}}</view>
+          </view>
+        </scroll-view>
+
+        <!-- 食材网格 - 有数据时显示 -->
+        <view class="ingredient-grid" wx:if="{{displayIngredients.length > 0}}">
+          <view 
+            class="ingredient-cell {{item.selected ? 'selected' : ''}}"
+            wx:for="{{displayIngredients}}"
+            wx:key="name"
+            bindtap="toggleIngredient"
+            data-name="{{item.name}}"
+            data-emoji="{{item.emoji}}"
+          >
+            <view class="cell-emoji">{{item.emoji}}</view>
+            <view class="cell-name">{{item.name}}</view>
+          </view>
+        </view>
+
+        <!-- 空状态提示 -->
+        <view class="modal-empty-tip" wx:else>
+          <text class="empty-tip-text">还没有食材，点击下方按钮添加</text>
+        </view>
+
+        <!-- 自定义食材输入 -->
+        <view class="custom-ingredient-section">
+          <view class="custom-ingredient-btn" bindtap="showCustomInput">
+            <text class="btn-icon">➕</text>
+            <text class="btn-text">添加自定义食材</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 底部按钮 -->
+      <view class="modal-footer">
+        <view class="confirm-btn" bindtap="confirmAddIngredients">
+          确定添加（已选{{selectedCount}}种）
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 自定义食材输入弹窗 -->
+  <view class="modal-overlay" wx:if="{{showCustomInputModal}}" bindtap="hideCustomInput">
+    <view class="modal-content" catchtap="preventClose">
+      <view class="modal-header">
+        <text class="modal-title">添加自定义食材</text>
+        <view class="modal-close" bindtap="hideCustomInput">×</view>
+      </view>
+
+      <view class="modal-body">
+        <view class="form-group">
+          <text class="form-label">食材名称</text>
+          <input 
+            class="form-input" 
+            placeholder="请输入食材名称"
+            value="{{customIngredient.name}}"
+            bindinput="onCustomNameInput"
+          />
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">选择分类</text>
+          <picker 
+            class="form-picker"
+            range="{{customCategories}}"
+            value="{{customCategoryIndex}}"
+            bindchange="onCustomCategoryChange"
+          >
+            <view class="picker-value">
+              {{customCategories[customCategoryIndex]}}
+            </view>
+          </picker>
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">选择表情</text>
+          <scroll-view class="emoji-scroll" scroll-x>
+            <view class="emoji-list">
+              <view 
+                class="emoji-item {{customIngredient.emoji === item ? 'selected' : ''}}"
+                wx:for="{{emojiOptions}}"
+                wx:key="*this"
+                bindtap="selectEmoji"
+                data-emoji="{{item}}"
+              >
+                <text>{{item}}</text>
+              </view>
+            </view>
+          </scroll-view>
+        </view>
+      </view>
+
+      <view class="modal-footer">
+        <view class="confirm-btn" bindtap="confirmAddCustomIngredient">
+          确定添加
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,88 @@
+<!--detail.wxml - 菜谱详情页-->
+<view class="container">
+  <!-- 封面区域 -->
+  <view class="detail-header">
+    <view class="detail-cover">{{recipe.emoji}}</view>
+    
+    <!-- 操作按钮 -->
+    <view class="header-actions">
+      <view class="action-btn back" bindtap="goBack">
+        <text>‹</text>
+      </view>
+      <view class="action-btn collect {{isCollected ? 'collected' : ''}}" bindtap="toggleCollect">
+        <text>{{isCollected ? '❤️' : '♡'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="detail-content">
+    <!-- 标题和元信息 -->
+    <view class="title-section">
+      <text class="detail-title">{{recipe.name}}</text>
+      <view class="detail-meta">
+        <view class="meta-item">⏱ {{recipe.duration}}分钟</view>
+        <view class="meta-item">🔥 {{recipe.difficulty === 1 ? '简单' : recipe.difficulty === 2 ? '中等' : '困难'}}</view>
+        <view class="meta-item">👨‍🍳 {{recipe.servings}}人份</view>
+      </view>
+    </view>
+
+    <!-- 核心食材 -->
+    <view class="ingredients-section">
+      <view class="section-title">🥬 核心食材</view>
+      <view class="ingredient-list">
+        <view 
+          class="ingredient-item {{item.has ? 'has' : 'missing'}}"
+          wx:for="{{recipe.mainIngredients}}"
+          wx:key="name"
+        >
+          <text>{{item.has ? '✅' : '❌'}} {{item.name}} {{item.amount}}</text>
+          <view class="add-btn" wx:if="{{!item.has}}" bindtap="addToShoppingList" data-name="{{item.name}}">
+            <text>加入待购</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 调料提示 -->
+      <view class="section-title" style="margin-top: 12px;">🧂 所需调料</view>
+      <view class="seasonings-list">
+        <view class="seasoning-item" wx:for="{{recipe.seasonings}}" wx:key="name">
+          <text>{{item.name}} {{item.amount}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 烹饪步骤 -->
+    <view class="steps-section">
+      <view class="section-title">👨‍🍳 烹饪步骤</view>
+      
+      <view class="step-list">
+        <view class="step-item" wx:for="{{recipe.steps}}" wx:key="no">
+          <view class="step-number">{{item.no}}</view>
+          <view class="step-content">
+            <view class="step-action">{{item.action}}</view>
+            <view class="step-detail">{{item.detail}}</view>
+            
+            <!-- 步骤标签 -->
+            <view class="step-tags" wx:if="{{item.fire || item.duration}}">
+              <view class="step-tag" wx:if="{{item.fire}}">🔥 {{item.fire}}</view>
+              <view class="step-tag" wx:if="{{item.duration}}">⏱ {{item.duration}}</view>
+            </view>
+            
+            <!-- 步骤提示 -->
+            <view class="step-tip" wx:if="{{item.tip}}">
+              <text class="tip-icon">💡</text>
+              <text class="tip-text">{{item.tip}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 小贴士 -->
+    <view class="tips-section" wx:if="{{recipe.tips}}">
+      <view class="section-title">✨ 小贴士</view>
+      <text class="tips-text">{{recipe.tips}}</text>
+    </view>
+  </view>
+</view>

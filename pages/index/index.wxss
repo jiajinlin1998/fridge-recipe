@@ -1,0 +1,688 @@
+/* index.wxss - 首页样式，严格按照原型图颜色 */
+
+.container {
+  min-height: 100vh;
+  background: #f8f8f8;
+}
+
+/* 顶部渐变区域 */
+.header {
+  background: linear-gradient(180deg, #FF6B35 0%, #FF8E53 100%);
+  padding: 20px 16px 16px;
+}
+
+.header-content {
+  color: #fff;
+}
+
+.title {
+  display: block;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  display: block;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+/* 主内容区域 */
+.content {
+  background: #fff;
+  border-radius: 24px 24px 0 0;
+  padding: 20px 16px;
+  min-height: calc(100vh - 80px);
+}
+
+/* 匹配结果卡片 */
+.match-card {
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8E53 100%);
+  border-radius: 16px;
+  padding: 20px;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.match-count {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.match-label {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.match-tip {
+  font-size: 13px;
+  margin-top: 8px;
+  opacity: 0.9;
+}
+
+/* 区块样式 */
+.section {
+  margin-bottom: 24px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.section-action {
+  font-size: 13px;
+  color: #999;
+}
+
+/* 食材标签 */
+.ingredient-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ingredient-tag {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  background: #FFF5F0;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #FF6B35;
+  gap: 6px;
+}
+
+.tag-remove {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FF6B35;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.ingredient-tag.add {
+  background: #f5f5f5;
+  color: #999;
+  border: 1px dashed #ddd;
+}
+
+/* 空状态 */
+.empty-tip {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.empty-text {
+  display: block;
+  font-size: 14px;
+  color: #999;
+  margin-bottom: 16px;
+}
+
+.add-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #FF6B35;
+  color: #fff;
+  border-radius: 24px;
+  font-size: 14px;
+}
+
+/* 菜谱列表 */
+.recipe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recipe-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.recipe-cover {
+  width: 100%;
+  height: 160px;
+  background: linear-gradient(135deg, #FF8E53 0%, #FFB347 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+}
+
+.recipe-info {
+  padding: 12px;
+}
+
+.recipe-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.recipe-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 8px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.recipe-ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ingredient-badge {
+  padding: 4px 8px;
+  background: #f5f5f5;
+  border-radius: 4px;
+  font-size: 11px;
+  color: #666;
+}
+
+.ingredient-badge.has {
+  background: #E8F5E9;
+  color: #4CAF50;
+}
+
+.ingredient-badge.missing {
+  background: #FFF3E0;
+  color: #FF9800;
+}
+
+/* 匹配徽章 */
+.match-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+.match-badge.partial {
+  background: #FFF3E0;
+  color: #FF9800;
+}
+
+/* 弹窗样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: flex-end;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  width: 100%;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.modal-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.modal-close {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 20px;
+}
+
+.modal-body {
+  padding: 16px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #eee;
+  border-radius: 24px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.search-input:focus {
+  border-color: #FF6B35;
+}
+
+/* 分类滚动 */
+.category-scroll {
+  width: 100%;
+  white-space: nowrap;
+  margin-bottom: 16px;
+}
+
+.category-list {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.category-btn {
+  display: inline-block;
+  padding: 10px 16px;
+  background: #f5f5f5;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #333;
+  flex-shrink: 0;
+}
+
+.category-btn.active {
+  background: #FF6B35;
+  color: #fff;
+}
+
+/* 食材网格 */
+.ingredient-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.ingredient-cell {
+  padding: 12px;
+  background: #f8f8f8;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+  color: #333;
+  border: 2px solid transparent;
+}
+
+.ingredient-cell.selected {
+  background: #FFF5F0;
+  border-color: #FF6B35;
+  color: #FF6B35;
+}
+
+.cell-emoji {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.cell-name {
+  font-size: 12px;
+}
+
+/* 底部按钮 */
+.modal-footer {
+  padding: 16px;
+  border-top: 1px solid #eee;
+}
+
+/* 弹窗空状态提示 */
+.modal-empty-tip {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.empty-tip-text {
+  font-size: 14px;
+  color: #999;
+}
+
+.confirm-btn {
+  width: 100%;
+  padding: 14px;
+  background: #FF6B35;
+  color: #fff;
+  border-radius: 24px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* 自定义食材按钮 */
+.custom-ingredient-section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+}
+
+.custom-ingredient-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  background: #FFF5F0;
+  border: 2px solid #FF6B35;
+  border-radius: 12px;
+  color: #FF6B35;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.btn-icon {
+  font-size: 16px;
+}
+
+.btn-text {
+  font-weight: 500;
+}
+
+/* 自定义食材表单 */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.form-input:focus {
+  border-color: #FF6B35;
+}
+
+.form-picker {
+  padding: 12px 16px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #fff;
+}
+
+.picker-value {
+  color: #333;
+}
+
+/* 表情选择 */
+.emoji-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.emoji-list {
+  display: inline-flex;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.emoji-item {
+  font-size: 28px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #f5f5f5;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.emoji-item.selected {
+  background: #FFF5F0;
+  border-color: #FF6B35;
+}
+
+/* 推荐食材区域 */
+.recommend-section {
+  margin-bottom: 20px;
+  padding: 16px;
+  background: linear-gradient(135deg, #FFF5F0 0%, #FFE5D0 100%);
+  border-radius: 12px;
+}
+
+.recommend-scroll {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.recommend-list {
+  display: inline-flex;
+  gap: 12px;
+}
+
+.recommend-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 16px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(255, 107, 53, 0.15);
+  min-width: 100px;
+}
+
+.recommend-name {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.recommend-benefit {
+  font-size: 12px;
+  color: #FF6B35;
+  background: #FFF5F0;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.section-subtitle {
+  font-size: 12px;
+  color: #999;
+  margin-top: 4px;
+}
+
+/* 智能推荐徽章 */
+.recommend-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8E53 100%);
+  border-radius: 12px;
+  font-size: 11px;
+  color: #fff;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+/* 按食材分组推荐 */
+.grouped-recipes {
+  margin-top: 8px;
+}
+
+.ingredient-group {
+  margin-bottom: 16px;
+}
+
+.group-header {
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+.group-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  position: relative;
+  padding-left: 12px;
+}
+
+.group-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 16px;
+  background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+  border-radius: 2px;
+}
+
+/* 简化空状态 */
+.simple-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+/* 空状态引导页面 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 80px;
+  margin-bottom: 24px;
+}
+
+.empty-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.empty-desc {
+  font-size: 14px;
+  color: #999;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.add-btn-large {
+  padding: 14px 48px;
+  background: #FF6B35;
+  color: #fff;
+  border-radius: 24px;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+/* 做菜步骤样式 */
+.recipe-steps {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.steps-title {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+
+.step-num {
+  width: 20px;
+  height: 20px;
+  background: #FF6B35;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.step-content {
+  flex: 1;
+}
+
+.step-action {
+  font-size: 12px;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.step-detail {
+  font-size: 11px;
+  color: #999;
+  line-height: 1.4;
+}
+
+.step-more {
+  font-size: 11px;
+  color: #FF6B35;
+  text-align: center;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #f0f0f0;
+}
+
+/* 安全区适配 */
+.safe-area-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}

@@ -1,0 +1,113 @@
+<!--profile.wxml - 我的页面-->
+<view class="container">
+  <!-- 顶部渐变区域 -->
+  <view class="header">
+    <view class="profile-info">
+      <view class="avatar">👨‍💻</view>
+      <view class="user-info">
+        <text class="user-name">厨房新手</text>
+        <text class="user-desc">已收藏 {{favoritesCount}} 道菜谱</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 主内容区域 -->
+  <view class="content">
+    <!-- 功能菜单 -->
+    <view class="menu-list">
+      <view class="menu-item" bindtap="goToFavorites">
+        <view class="menu-icon">❤️</view>
+        <text class="menu-text">我的收藏</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      
+      <view class="menu-item" bindtap="goToMyRecipes">
+        <view class="menu-icon">✏️</view>
+        <text class="menu-text">我的创作</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      
+      <view class="menu-item" bindtap="goToShoppingList">
+        <view class="menu-icon">📝</view>
+        <text class="menu-text">待购清单</text>
+        <text class="menu-badge" wx:if="{{shoppingListCount > 0}}">{{shoppingListCount}}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 其他菜单 -->
+    <view class="menu-list">
+      <view class="menu-item" bindtap="backupData">
+        <view class="menu-icon">🔧</view>
+        <text class="menu-text">数据备份</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      
+      <view class="menu-item" bindtap="showAbout">
+        <view class="menu-icon">ℹ️</view>
+        <text class="menu-text">关于我们</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 清空数据 -->
+    <view class="clear-section">
+      <view class="clear-btn" bindtap="clearAllData">清空所有数据</view>
+    </view>
+  </view>
+</view>
+
+<!-- 收藏列表弹窗 -->
+<view class="modal-overlay" wx:if="{{showFavoritesModal}}" bindtap="hideFavoritesModal">
+  <view class="modal-content" catchtap="preventClose">
+    <view class="modal-header">
+      <text class="modal-title">我的收藏</text>
+      <view class="modal-close" bindtap="hideFavoritesModal">×</view>
+    </view>
+    
+    <view class="modal-body">
+      <view class="favorite-list" wx:if="{{favoriteRecipes.length > 0}}">
+        <view 
+          class="favorite-item"
+          wx:for="{{favoriteRecipes}}"
+          wx:key="id"
+          bindtap="goToDetail"
+          data-id="{{item.id}}"
+        >
+          <view class="favorite-emoji">{{item.emoji}}</view>
+          <view class="favorite-info">
+            <text class="favorite-name">{{item.name}}</text>
+            <text class="favorite-meta">{{item.duration}}分钟 · {{item.difficulty === 1 ? '简单' : '中等'}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="empty-state" wx:else>
+        <text class="empty-text">还没有收藏任何菜谱</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 待购清单弹窗 -->
+<view class="modal-overlay" wx:if="{{showShoppingModal}}" bindtap="hideShoppingModal">
+  <view class="modal-content" catchtap="preventClose">
+    <view class="modal-header">
+      <text class="modal-title">待购清单</text>
+      <view class="modal-close" bindtap="hideShoppingModal">×</view>
+    </view>
+    
+    <view class="modal-body">
+      <view class="shopping-list" wx:if="{{shoppingList.length > 0}}">
+        <view class="shopping-item" wx:for="{{shoppingList}}" wx:key="*this">
+          <text class="shopping-name">🛒 {{item}}</text>
+          <view class="shopping-remove" bindtap="removeFromShoppingList" data-name="{{item}}">×</view>
+        </view>
+      </view>
+      
+      <view class="empty-state" wx:else>
+        <text class="empty-text">待购清单是空的</text>
+      </view>
+    </view>
+  </view>
+</view>
